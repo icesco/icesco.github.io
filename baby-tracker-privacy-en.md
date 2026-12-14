@@ -9,7 +9,7 @@ alternate_url: /pannoli/privacy/
 
 [Pannoli](/pannoli/) · [Support](/pannoli/en/support/)
 
-*Last updated: October 27, 2026*
+*Last updated: December 14, 2026*
 
 Pannoli is a diary for adults caring for a child. This policy explains which data the app processes, where it is stored and the choices available to you. A summary is also available in **Settings → Data and privacy** and before you create your first diary.
 
@@ -36,6 +36,14 @@ This information is used to keep and review diary records, calculate summaries a
 The owner can grant read-only or read-and-write access, change permissions and revoke invitations through iCloud sharing controls. Participants with write access can edit and delete events. Revoking access does not remotely delete PDFs, screenshots or copies already downloaded.
 
 Apple manages Apple Accounts, iCloud and its infrastructure under its [privacy policy](https://www.apple.com/legal/privacy/en-ww/). The app does not manage Apple Account credentials. Apple services may process data in multiple countries under their own terms and applicable safeguards; this policy does not promise that data stays exclusively in Italy or the EU.
+
+### Live Activities for shared sleep
+
+Builds that support this feature offer a shared sleep Live Activity setting for each shared diary. It is off by default, and you can turn it off at any time on your device. To start the Live Activity on an iPhone that has enabled it, Pannoli uses a service hosted by **Supabase** in its Ireland region and Apple's push notification service. The diary owner's device sends the service the participants' technical sharing permissions. The service uses a temporary iCloud credential to verify the identity of the account contacting it.
+
+The service stores Live Activity push tokens, technical diary and session identifiers, hashes of account and installation identifiers, sharing permissions, and the sleep start time. It uses this information to send notifications to authorized devices, retry delivery, and handle revoked access. The notification that starts the Live Activity is generic. The iPhone obtains the information needed to display the timer from CloudKit. Names, notes, and other diary entries stay in the app and iCloud databases.
+
+Registrations and sharing permissions expire after 30 days without renewal. Each activity's data and queued deliveries expire within the timer's operating window, normally within eight hours of the start. The service periodically removes expired data. Turning the feature off withdraws the device's registration once the device can connect again. [Supabase privacy policy](https://supabase.com/privacy).
 
 ## Widgets, PDFs and external links
 

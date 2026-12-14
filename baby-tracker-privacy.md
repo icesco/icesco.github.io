@@ -9,7 +9,7 @@ alternate_url: /pannoli/en/privacy/
 
 [Pannoli](/it/pannoli/) · [Assistenza](/pannoli/support/)
 
-*Ultimo aggiornamento: 27 ottobre 2026*
+*Ultimo aggiornamento: 14 dicembre 2026*
 
 Pannoli è un diario per adulti che si prendono cura di un bambino. Questa informativa descrive quali dati vengono trattati dall’app, dove vengono conservati e quali scelte hai a disposizione. Il riepilogo è disponibile anche nell’app, in **Impostazioni → Dati e privacy** e prima della creazione del primo diario.
 
@@ -36,6 +36,14 @@ Queste informazioni servono a registrare e rileggere i ricordi, calcolare riepil
 Puoi scegliere accesso in sola lettura oppure lettura e scrittura. Il proprietario può modificare i permessi e revocare gli inviti attraverso i controlli di condivisione iCloud. Le persone con accesso in scrittura possono modificare ed eliminare gli eventi. La revoca dell’accesso non cancella a distanza PDF, screenshot o copie già scaricate.
 
 Apple gestisce l’Account Apple, iCloud e la propria infrastruttura secondo la [politica privacy Apple](https://www.apple.com/legal/privacy/it/). L’app non gestisce le credenziali dell’Account Apple. I servizi Apple possono trattare dati in più paesi secondo i propri termini e le garanzie applicabili; questa informativa non promette una localizzazione esclusiva dei dati in Italia o nell’UE.
+
+### Attività in diretta del sonno condiviso
+
+Le build che supportano questa funzione offrono **Mostra il sonno in diretta** per ogni diario condiviso. L’opzione è inizialmente disattivata e puoi disattivarla in qualsiasi momento sul tuo dispositivo. Per avviare l’attività su un iPhone che ha attivato l’opzione, Pannoli usa un servizio ospitato da **Supabase**, nella regione Irlanda, e le notifiche push di Apple. Il dispositivo del proprietario trasmette al servizio i permessi tecnici dei partecipanti al diario. Il servizio usa una credenziale iCloud temporanea per verificare l’identità dell’account che lo contatta.
+
+Il servizio registra i token push delle attività, gli identificativi tecnici di diario e sessione, gli identificativi di account e installazione sotto forma di hash, i permessi e l’ora di inizio del sonno. Usa questi dati per inviare le notifiche ai dispositivi autorizzati, riprovare eventuali consegne e gestire le revoche. La notifica di avvio è generica. L’iPhone ottiene da CloudKit i dati che servono per mostrare il timer. Nomi, note e altri eventi del diario restano nei rispettivi archivi dell’app e di iCloud.
+
+Le registrazioni e i permessi nel servizio scadono dopo 30 giorni senza rinnovo. I dati della singola attività e delle consegne in coda scadono entro la finestra operativa del timer, normalmente entro otto ore dall’inizio. Il servizio rimuove periodicamente i dati scaduti. La disattivazione ritira la registrazione del dispositivo quando torna raggiungibile. [Informativa di Supabase](https://supabase.com/privacy).
 
 ## Widget, PDF e collegamenti esterni
 
