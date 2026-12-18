@@ -9,7 +9,7 @@ alternate_url: /pannoli/privacy/
 
 [Pannoli](/pannoli/) · [Support](/pannoli/en/support/)
 
-*Last updated: December 14, 2026*
+*Last updated: December 18, 2026*
 
 Pannoli is a diary for adults caring for a child. This policy explains which data the app processes, where it is stored and the choices available to you. A summary is also available in **Settings → Data and privacy** and before you create your first diary.
 
@@ -21,7 +21,7 @@ Pannoli is developed by **Francesco Bianco**. For support, privacy questions or 
 
 - **Child’s profile:** name, birth date and optional sex, used to identify the diary, personalize greetings and show age. You can use a nickname and leave sex unspecified.
 - **Events:** date and time, event type, milk amounts, breastfeeding duration and side, milk type or storage, diaper changes, optional poop color, weight, recorded medicines and vitamins, entered amounts and optional notes.
-- **Medicines and reminders:** names, entered amounts, schedules, times and start or end dates. These records belong to the diary and follow its optional iCloud sharing. Notifications are local: permission and scheduled requests remain on each device.
+- **Medicines and reminders:** names, entered amounts, schedules, times and start or end dates. These records belong to the diary and follow its optional iCloud sharing. Scheduled reminders are local: permission and scheduled requests remain on each device.
 - **Preferences:** selected diary, filters, visible event types and dismissed tips.
 - **Sharing:** technical diary and iCloud record identifiers, participant roles and permissions, and who last updated an event and when. Participant names available through iCloud help identify invited people and the person who updated an event.
 
@@ -44,6 +44,14 @@ Builds that support this feature offer a shared sleep Live Activity setting for 
 The service stores Live Activity push tokens, technical diary and session identifiers, hashes of account and installation identifiers, sharing permissions, and the sleep start time. It uses this information to send notifications to authorized devices, retry delivery, and handle revoked access. The notification that starts the Live Activity is generic. The iPhone obtains the information needed to display the timer from CloudKit. Names, notes, and other diary entries stay in the app and iCloud databases.
 
 Registrations and sharing permissions expire after 30 days without renewal. Each activity's data and queued deliveries expire within the timer's operating window, normally within eight hours of the start. The service periodically removes expired data. Turning the feature off withdraws the device's registration once the device can connect again. [Supabase privacy policy](https://supabase.com/privacy).
+
+### Notifications for shared diary entries
+
+For each shared diary, you can choose on your iPhone which notifications to receive when another participant records a feeding, diaper change, medicine, sleep start or wake-up. These settings are off by default. Your iPhone verifies events through iCloud synchronization and requests an Apple push notification from the Supabase service for your own device.
+
+The service uses the device's push token, technical diary, account and installation identifiers, a hashed event identifier, the event category, the time the event was recorded and your notification preferences. Entry details, such as milk amounts, feeding or sleep duration, and medicine doses, are processed on your iPhone from events synchronized through iCloud. These details are not sent to Supabase. The app holds preview text in protected temporary local storage, excluded from backups, so the iOS extension can complete the notification. If details are unavailable, the alert stays generic. You can control preview visibility in iOS notification settings.
+
+Registrations follow the device's 30-day expiry in the service. The delivery queue has a window of up to two minutes and accepts events recorded within the last 15 minutes. Technical delivery data may remain for up to one day to prevent duplicate alerts. Technical abuse-prevention counters are periodically removed after two days. Local details expire within about 15 minutes and can be used to complete an alert for up to three minutes after delivery is requested. The app removes them when used or invalidated, or when cleaning up expired entries. You can turn each category off separately.
 
 ## Widgets, PDFs and external links
 

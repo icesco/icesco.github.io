@@ -9,7 +9,7 @@ alternate_url: /pannoli/en/privacy/
 
 [Pannoli](/it/pannoli/) · [Assistenza](/pannoli/support/)
 
-*Ultimo aggiornamento: 14 dicembre 2026*
+*Ultimo aggiornamento: 18 dicembre 2026*
 
 Pannoli è un diario per adulti che si prendono cura di un bambino. Questa informativa descrive quali dati vengono trattati dall’app, dove vengono conservati e quali scelte hai a disposizione. Il riepilogo è disponibile anche nell’app, in **Impostazioni → Dati e privacy** e prima della creazione del primo diario.
 
@@ -21,7 +21,7 @@ Pannoli è sviluppata da **Francesco Bianco**. Per assistenza, chiarimenti sulla
 
 - **Profilo del bambino:** nome, data di nascita e scelta del sesso, usati per identificare il diario, personalizzare il saluto e presentare il contesto temporale. Puoi usare un soprannome e scegliere di non indicare il sesso.
 - **Eventi:** data e ora, tipo di evento, quantità di latte, durata e lato della poppata, tipo o conservazione del latte, cambi di pannolino, colore delle feci se inserito, peso, medicine e vitamine somministrate, quantità annotate e note facoltative.
-- **Medicine e promemoria:** nomi e quantità inseriti, cadenze, orari e date di inizio o fine. Questi dati restano associati al diario e seguono la sua eventuale condivisione iCloud. Le notifiche sono locali: il consenso e le richieste programmate restano su ciascun dispositivo.
+- **Medicine e promemoria:** nomi e quantità inseriti, cadenze, orari e date di inizio o fine. Questi dati restano associati al diario e seguono la sua eventuale condivisione iCloud. I promemoria programmati sono locali: il consenso e le richieste programmate restano su ciascun dispositivo.
 - **Preferenze:** diario selezionato, filtri, tipi di evento visibili e suggerimenti già chiusi.
 - **Condivisione:** identificativi tecnici del diario e dei record iCloud, ruolo e permessi dei partecipanti, autore e momento dell’ultimo aggiornamento. I nomi dei partecipanti disponibili tramite iCloud vengono mostrati per riconoscere le persone invitate e chi ha aggiornato un evento.
 
@@ -44,6 +44,14 @@ Le build che supportano questa funzione offrono **Mostra il sonno in diretta** p
 Il servizio registra i token push delle attività, gli identificativi tecnici di diario e sessione, gli identificativi di account e installazione sotto forma di hash, i permessi e l’ora di inizio del sonno. Usa questi dati per inviare le notifiche ai dispositivi autorizzati, riprovare eventuali consegne e gestire le revoche. La notifica di avvio è generica. L’iPhone ottiene da CloudKit i dati che servono per mostrare il timer. Nomi, note e altri eventi del diario restano nei rispettivi archivi dell’app e di iCloud.
 
 Le registrazioni e i permessi nel servizio scadono dopo 30 giorni senza rinnovo. I dati della singola attività e delle consegne in coda scadono entro la finestra operativa del timer, normalmente entro otto ore dall’inizio. Il servizio rimuove periodicamente i dati scaduti. La disattivazione ritira la registrazione del dispositivo quando torna raggiungibile. [Informativa di Supabase](https://supabase.com/privacy).
+
+### Notifiche degli eventi del diario condiviso
+
+Per ogni diario condiviso puoi scegliere sul tuo iPhone quali notifiche ricevere quando un altro partecipante registra una poppata, un cambio di pannolino, un medicinale, l'inizio del sonno o il risveglio. Le opzioni sono inizialmente disattivate. Il tuo iPhone verifica gli eventi attraverso la sincronizzazione iCloud e richiede al servizio Supabase una notifica push Apple destinata al tuo dispositivo.
+
+Il servizio usa il token push del dispositivo, gli identificativi tecnici del diario, dell'account e dell'installazione, l'identificativo dell'evento sotto forma di hash, la categoria, il momento di registrazione dell'evento e le preferenze di notifica. I dettagli della registrazione, come quantità di latte, durata della poppata o del sonno e dose del medicinale, vengono elaborati sul tuo iPhone a partire dagli eventi sincronizzati con iCloud. Questi dettagli non sono trasmessi a Supabase. L'app conserva il testo di anteprima in uno spazio locale protetto e temporaneo, escluso dal backup, per consentire all'estensione iOS di completare la notifica. Se il dettaglio non è disponibile, l'avviso resta generico. Puoi controllare la visibilità delle anteprime nelle impostazioni di notifica di iOS.
+
+Le registrazioni seguono la scadenza di 30 giorni del dispositivo nel servizio. La coda di invio ha una finestra di massimo due minuti e accetta eventi registrati negli ultimi 15 minuti. I dati tecnici di consegna possono restare fino a un giorno per evitare notifiche duplicate. I contatori tecnici per limitare gli abusi vengono rimossi periodicamente dopo due giorni. I dettagli locali scadono entro circa 15 minuti e sono utilizzabili per completare l'avviso per un massimo di tre minuti dopo la richiesta di consegna. L'app li rimuove quando vengono usati o invalidati, oppure durante la pulizia delle voci scadute. Puoi disattivare ogni categoria separatamente.
 
 ## Widget, PDF e collegamenti esterni
 
